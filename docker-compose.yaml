@@ -1,0 +1,27 @@
+version: "3" # версия синтаксиса
+services:
+  api:
+    restart: always
+    build: ./api
+    ports:
+      - 5555:5000 # внешний и внутренние порты
+  frontend:
+    restart: always
+    build: ./frontend
+    ports:
+      - 7691:8954 
+  mysql:
+    restart: always
+    image: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password 
+      MYSQL_DATABASE: time_db 
+    volumes:
+      - mysql_data:/var/lib/mysql # хранилище докера для данных при загрузке
+  adminer:
+    restart: always
+    image: adminer
+    ports:
+      - 3846:8000
+volumes:
+  mysql_data:
